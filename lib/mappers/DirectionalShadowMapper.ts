@@ -100,16 +100,15 @@ export class DirectionalShadowMapper extends ShadowMapperBase {
 	}
 
 	//@override
-	protected _renderMap(node: INode): void {
-		const view = new View(null, node.view.stage);
+	protected _renderMap(view: View, node: INode): void {
+		const newView = new View(this._overallDepthProjection, view.stage);
 
-		view.preservePixelRatio = false;
-		view.target = this._image2D;
-		view.projection = this._overallDepthProjection;
+		newView.preservePixelRatio = false;
+		newView.target = this._image2D;
 
 		const depthRenderer: DepthRenderer = RenderGroup
 			.getInstance(DepthRenderer)
-			.getRenderer(view.getNode(node.container));
+			.getRenderer(newView, node);
 
 		depthRenderer.cullPlanes = this._cullPlanes;
 		depthRenderer.render();

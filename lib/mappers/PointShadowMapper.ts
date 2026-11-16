@@ -96,17 +96,17 @@ export class PointShadowMapper extends ShadowMapperBase {
 	 * @param renderer
 	 * @private
 	 */
-	protected _renderMap(node: INode): void {
-		const view = new View(null, node.view.stage);
+	protected _renderMap(view: View, node: INode): void {
+		const newView = new View(undefined, view.stage);
 		const distanceRenderer: DistanceRenderer = RenderGroup
 			.getInstance(DistanceRenderer)
-			.getRenderer(view.getNode(node.container));
+			.getRenderer(newView, node);
 
 		for (let i: number = 0; i < 6; ++i) {
 			if (this._needsRender[i]) {
-				view.target = this._imageCube;
-				view.projection = this._depthProjections[i];
-				distanceRenderer.render(null, i);
+				newView.target = this._imageCube;
+				newView.projection = this._depthProjections[i];
+				distanceRenderer.render(undefined, i);
 			}
 		}
 	}

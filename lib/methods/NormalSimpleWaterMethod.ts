@@ -119,8 +119,6 @@ export class NormalSimpleWaterMethod extends NormalBasicMethod {
 	}
 }
 
-import { AssetEvent } from '@awayjs/core';
-
 import { ShaderRegisterCache, ShaderRegisterData, ShaderRegisterElement } from '@awayjs/stage';
 
 import { _Render_RenderableBase, ShaderBase, _Shader_TextureBase, ChunkVO } from '@awayjs/renderer';

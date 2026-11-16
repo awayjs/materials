@@ -3,7 +3,7 @@
 import { PointLight } from '../lights/PointLight';
 import { ShadowMapperBase } from '../mappers/ShadowMapperBase';
 
-import { ImageTextureCube, ITexture } from '@awayjs/renderer';
+import { ImageTextureCube } from '@awayjs/renderer';
 
 export class ShadowTextureCube extends ImageTextureCube {
 	public static assetType: string = '[texture ShadowTextureCube]';
