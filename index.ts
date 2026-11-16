@@ -1,5 +1,5 @@
 
-console.debug("AwayJS - Materials - 0.6.24");
+console.debug("AwayJS - Materials - 0.6.25");
 
 export {LightEvent} from "./lib/events/LightEvent";
 export {TextureProjectorEvent} from "./lib/events/TextureProjectorEvent";
