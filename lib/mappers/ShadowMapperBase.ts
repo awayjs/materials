@@ -1,6 +1,6 @@
 import { AbstractMethodError, ProjectionBase } from '@awayjs/core';
 
-import { INode } from '@awayjs/view';
+import { INode, View } from '@awayjs/view';
 
 import { IMapper, TextureBase } from '@awayjs/renderer';
 
@@ -68,17 +68,30 @@ export class ShadowMapperBase extends MethodBase implements IMapper {
 		this._updateSize();
 	}
 
-	public update(node: INode): void {
-		this._updateProjection(node.view.projection);
+	public update(view: View, node: INode): void {
+		this._updateProjection(view.projection);
+		this._renderMap(view, node);
+	}
 
-		this._renderMap(node);
+	protected withShadowView(view: View, render: (shadowView: View) => void): void {
+		const shadowView = new View(undefined, view.stage);
+		const originalProjection = shadowView.projection;
+
+		try {
+			render(shadowView);
+		} finally {
+			shadowView.clear();
+			shadowView.target = null;
+			shadowView.projection = originalProjection;
+			shadowView.dispose();
+		}
 	}
 
 	protected _updateProjection(projection: ProjectionBase): void {
 		throw new AbstractMethodError();
 	}
 
-	protected _renderMap(node: INode): void {
+	protected _renderMap(view: View, node: INode): void {
 		throw new AbstractMethodError();
 	}
 
